@@ -2,11 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <link rel="preload" as="image" href="/images/cork-seamless.webp" fetchpriority="high">
-  <link rel="stylesheet" href="/loading.css">
+  <link rel="preload" as="image" href="/images/cork-board.webp">
   <link rel="preload" as="image" href="/images/isobel-bartels-logo.webp" fetchpriority="high">
-  <script src="/loading-logo.js" defer></script>
-  <script src="/cork-background.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Explore Isobel Bartels’s food diary: favorite meals, cooking, and restaurant discoveries.">
   <meta property="og:description" content="Explore Isobel Bartels’s food diary: favorite meals, cooking, and restaurant discoveries.">
@@ -41,7 +38,7 @@
     body {
       min-height: 100vh;
       background-color: #c9a173;
-      background-image: var(--cork-texture, url("/images/cork-seamless.webp"));
+      background-image: url("/images/cork-board.webp");
       background-size: 640px auto;
       background-repeat: repeat;
       font-family: 'Times New Roman', Times, serif;
@@ -224,11 +221,6 @@
   <link rel="stylesheet" href="/collage-header.css">
 </head>
 <body>
-  <div class="site-loader" role="status" aria-label="Loading Isobel Bartels">
-    <div class="site-loader-logo" aria-hidden="true">
-      <img src="/images/isobel-bartels-logo.webp" alt="" width="2172" height="724" fetchpriority="high">
-    </div>
-  </div>
 
   <a class="collage-header" href="/" aria-label="Isobel Bartels — home">
     <img src="/images/isobel-bartels-logo.webp" alt="Isobel Bartels" width="2172" height="724">
@@ -243,7 +235,7 @@
 
       <figure class="piece has-photo" role="button" tabindex="0"
               data-full="/images/food-sacree-fleur.jpg" data-title="Sacrée Fleur — Paris, France">
-        <img src="/images/food-sacree-fleur.jpg" alt="A steak dinner at Sacrée Fleur" width="1536" height="2048">
+        <img src="/images/food-sacree-fleur-preview.webp" alt="A steak dinner at Sacrée Fleur" width="637" height="850" decoding="async">
         <figcaption>
           <span class="dish">Sacrée Fleur</span>
           <span class="meta">February 14, 2026<span class="sep">·</span>Paris, France</span>
@@ -252,7 +244,7 @@
 
       <figure class="piece has-photo" role="button" tabindex="0"
               data-full="/images/food-dobrumba.jpg" data-title="Dobrumba — Budapest, Hungary">
-        <img src="/images/food-dobrumba.jpg" alt="A meal at Dobrumba" width="768" height="1024">
+        <img src="/images/food-dobrumba-preview.webp" alt="A meal at Dobrumba" width="637" height="850" decoding="async">
         <figcaption>
           <span class="dish">Dobrumba</span>
           <span class="meta">March 29, 2026<span class="sep">·</span>Budapest, Hungary</span>
@@ -261,7 +253,7 @@
 
       <figure class="piece has-photo" role="button" tabindex="0"
               data-full="/images/food-bascarija.jpg" data-title="Baščaršija — Ljubljana, Slovenia">
-        <img src="/images/food-bascarija.jpg" alt="A meal at Baščaršija" width="1536" height="2048">
+        <img src="/images/food-bascarija-preview.webp" alt="A meal at Baščaršija" width="637" height="850" decoding="async">
         <figcaption>
           <span class="dish">Baščaršija</span>
           <span class="meta">March 30, 2026<span class="sep">·</span>Ljubljana, Slovenia</span>
@@ -270,7 +262,7 @@
 
       <figure class="piece has-photo" role="button" tabindex="0"
               data-full="/images/food-vino-ribe.jpg" data-title="Vino &amp; Ribe — Ljubljana, Slovenia">
-        <img src="/images/food-vino-ribe.jpg" alt="Seafood at Vino and Ribe" width="1536" height="2048">
+        <img src="/images/food-vino-ribe-preview.webp" alt="Seafood at Vino and Ribe" width="637" height="850" decoding="async" loading="lazy">
         <figcaption>
           <span class="dish">Vino &amp; Ribe</span>
           <span class="meta">March 30, 2026<span class="sep">·</span>Ljubljana, Slovenia</span>
@@ -279,7 +271,7 @@
 
       <figure class="piece has-photo" role="button" tabindex="0"
               data-full="/images/food-bunsik.jpg" data-title="Bunsik — Vienna, Austria">
-        <img src="/images/food-bunsik.jpg" alt="A meal at Bunsik" width="1200" height="1600">
+        <img src="/images/food-bunsik-preview.webp" alt="A meal at Bunsik" width="637" height="850" decoding="async" loading="lazy">
         <figcaption>
           <span class="dish">Bunsik</span>
           <span class="meta">April 3, 2026<span class="sep">·</span>Vienna, Austria</span>
@@ -288,7 +280,7 @@
 
       <figure class="piece has-photo" role="button" tabindex="0"
               data-full="/images/food-cafe-mochiko.jpg" data-title="Café Mochiko — Cincinnati, Ohio">
-        <img src="/images/food-cafe-mochiko.jpg" alt="A bowl of ramen with an egg and scallions at Café Mochiko" loading="lazy" width="1536" height="2048">
+        <img src="/images/food-cafe-mochiko-preview.webp" alt="A bowl of ramen with an egg and scallions at Café Mochiko" width="637" height="850" decoding="async" loading="lazy">
         <figcaption>
           <span class="dish">Café Mochiko</span>
           <span class="meta">November 1, 2026<span class="sep">·</span>Cincinnati, Ohio</span>
@@ -297,7 +289,7 @@
 
       <figure class="piece has-photo" role="button" tabindex="0"
               data-full="/images/food-rice-blvd.jpg" data-title="Rice Blvd — Toledo, Ohio">
-        <img src="/images/food-rice-blvd.jpg" alt="A meal at Rice Blvd in Toledo, Ohio" loading="lazy" width="1800" height="1350">
+        <img src="/images/food-rice-blvd-preview.webp" alt="A meal at Rice Blvd in Toledo, Ohio" width="637" height="850" decoding="async" loading="lazy">
         <figcaption>
           <span class="dish">Rice Blvd</span>
           <span class="meta">as often as possible<span class="sep">·</span>Toledo, Ohio</span>
@@ -309,7 +301,7 @@
 
   <div id="lightbox" aria-hidden="true">
     <button type="button" id="lightbox-close" aria-label="Close">&times;</button>
-    <img id="lightbox-img" src="" alt="">
+    <img id="lightbox-img" alt="">
     <p id="lightbox-caption"></p>
   </div>
 
@@ -334,7 +326,7 @@
       lightbox.classList.remove('open');
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      lbImg.src = '';
+      lbImg.removeAttribute('src');
       if (lastFocused) lastFocused.focus();
     }
 

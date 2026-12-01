@@ -2,11 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <link rel="preload" as="image" href="/images/cork-seamless.webp" fetchpriority="high">
-  <link rel="stylesheet" href="/loading.css">
+  <link rel="preload" as="image" href="/images/cork-board.webp">
   <link rel="preload" as="image" href="/images/isobel-bartels-logo.webp" fetchpriority="high">
-  <script src="/loading-logo.js" defer></script>
-  <script src="/cork-background.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Fashion styling by Isobel Bartels.">
   <meta property="og:description" content="Fashion styling by Isobel Bartels.">
@@ -30,7 +27,7 @@
   <style>
 
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 32px 24px 72px; min-height: 100vh; font-family: 'Times New Roman', Times, serif; color: #35271f; background: #c9a173 var(--cork-texture, url('/images/cork-seamless.webp')) repeat; background-size: 640px auto; }
+    body { margin: 0; padding: 32px 24px 72px; min-height: 100vh; font-family: 'Times New Roman', Times, serif; color: #35271f; background: #c9a173 url('/images/cork-board.webp') repeat; background-size: 640px auto; }
     main { max-width: 1100px; margin: auto; }
     .back-link { color: #fffaf0; text-shadow: 0 1px 4px #000b; font-size: 15px; }
     h1 { color: #fffaf0; text-shadow: 0 2px 7px #0008; text-align: center; font-size: clamp(32px, 5vw, 44px); font-weight: normal; margin: 30px 0 52px; }
@@ -59,11 +56,6 @@
   <link rel="stylesheet" href="/collage-header.css">
 </head>
 <body>
-  <div class="site-loader" role="status" aria-label="Loading Isobel Bartels">
-    <div class="site-loader-logo" aria-hidden="true">
-      <img src="/images/isobel-bartels-logo.webp" alt="" width="2172" height="724" fetchpriority="high">
-    </div>
-  </div>
 
   <a class="collage-header" href="/" aria-label="Isobel Bartels — home">
     <img src="/images/isobel-bartels-logo.webp" alt="Isobel Bartels" width="2172" height="724">
@@ -74,13 +66,13 @@
     <h1>Styling</h1>
     <div class="gallery">
       <a class="photo" href="/images/styling-leopard-red-bag.jpg" data-orientation="portrait turn-left">
-        <span class="photo-image portrait turn-left"><img src="/images/styling-leopard-red-bag.jpg" alt="Styled looks with leopard print, layered accessories, and a red handbag" width="5152" height="3864"></span>
+        <span class="photo-image portrait turn-left"><img src="/images/styling-leopard-red-bag-preview.webp" alt="Styled looks with leopard print, layered accessories, and a red handbag" width="1440" height="1080" decoding="async"></span>
       </a>
       <a class="photo" href="/images/styling-mirror.jpg" data-orientation="portrait turn-right">
-        <span class="photo-image portrait turn-right"><img src="/images/styling-mirror.jpg" alt="Mirror detail of a leopard-print look with a black cap and statement jewelry" width="5152" height="3864" loading="lazy"></span>
+        <span class="photo-image portrait turn-right"><img src="/images/styling-mirror-preview.webp" alt="Mirror detail of a leopard-print look with a black cap and statement jewelry" width="1440" height="1080" decoding="async"></span>
       </a>
       <a class="photo photo-group" href="/images/styling-group.jpg" data-orientation="">
-        <span class="photo-image"><img src="/images/styling-group.jpg" alt="Three styled looks featuring leopard print, layered jewelry, and black and red accents" width="5152" height="3864" loading="lazy"></span>
+        <span class="photo-image"><img src="/images/styling-group-preview.webp" alt="Three styled looks featuring leopard print, layered jewelry, and black and red accents" width="1440" height="1080" decoding="async" loading="lazy"></span>
       </a>
     </div>
 
@@ -98,8 +90,9 @@
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         imageBox.className = 'photo-image ' + photo.dataset.orientation;
-        enlarged.src = photo.href;
-        enlarged.alt = photo.querySelector('img').alt;
+        const preview = photo.querySelector('img');
+        enlarged.src = preview.src;
+        enlarged.alt = preview.alt;
         viewer.showModal();
         document.body.style.overflow = 'hidden';
       });

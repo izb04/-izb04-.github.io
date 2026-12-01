@@ -2,11 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <link rel="preload" as="image" href="/images/cork-seamless.webp" fetchpriority="high">
-  <link rel="stylesheet" href="/loading.css">
+  <link rel="preload" as="image" href="/images/cork-board.webp">
   <link rel="preload" as="image" href="/images/isobel-bartels-logo.webp" fetchpriority="high">
-  <script src="/loading-logo.js" defer></script>
-  <script src="/cork-background.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Explore Isobel Bartels’s creative portfolio of nail art, fashion styling, and handmade paper collages.">
   <meta property="og:description" content="Explore Isobel Bartels’s creative portfolio of nail art, fashion styling, and handmade paper collages.">
@@ -30,7 +27,7 @@
   <style>
 
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 32px 24px 72px; min-height: 100vh; font-family: 'Times New Roman', Times, serif; color: #35271f; background: #c9a173 var(--cork-texture, url('/images/cork-seamless.webp')) repeat; background-size: 640px auto; }
+    body { margin: 0; padding: 32px 24px 72px; min-height: 100vh; font-family: 'Times New Roman', Times, serif; color: #35271f; background: #c9a173 url('/images/cork-board.webp') repeat; background-size: 640px auto; }
     main { max-width: 1100px; margin: auto; }
     .back-link { color: #fffaf0; text-shadow: 0 1px 4px #000b; font-size: 15px; }
     h1 { color: #fffaf0; text-shadow: 0 2px 7px #0008; text-align: center; font-size: clamp(32px, 5vw, 44px); font-weight: normal; margin: 30px 0 52px; }
@@ -55,11 +52,6 @@
   <link rel="stylesheet" href="/collage-header.css">
 </head>
 <body>
-  <div class="site-loader" role="status" aria-label="Loading Isobel Bartels">
-    <div class="site-loader-logo" aria-hidden="true">
-      <img src="/images/isobel-bartels-logo.webp" alt="" width="2172" height="724" fetchpriority="high">
-    </div>
-  </div>
 
   <a class="collage-header" href="/" aria-label="Isobel Bartels — home">
     <img src="/images/isobel-bartels-logo.webp" alt="Isobel Bartels" width="2172" height="724">
@@ -72,19 +64,19 @@
     <nav class="sections" aria-label="Creative portfolio sections">
       <a class="section-frame frame-nails" href="/nails/">
         <div class="frame-mat">
-          <img src="/images/nails-pink.jpg" alt="Pink mix-and-match nail art" width="1170" height="1483">
+          <img src="/images/nails-pink-preview.webp" alt="Pink mix-and-match nail art" width="789" height="1000" decoding="async">
           <h2>Nail Art</h2>
         </div>
       </a>
       <a class="section-frame frame-styling" href="/styling/">
         <div class="frame-mat">
-          <span class="styling-cover"><img src="/images/styling-mirror.jpg" alt="Solo leopard-print look in the mirror" width="5152" height="3864" loading="lazy"></span>
+          <span class="styling-cover"><img src="/images/styling-mirror-cover.webp" alt="Solo leopard-print look in the mirror" width="720" height="540" decoding="async"></span>
           <h2>Styling</h2>
         </div>
       </a>
       <a class="section-frame frame-collages" href="/collages/">
         <div class="frame-mat">
-          <img src="/images/collage1-thumb.jpg" alt="Handmade paper collage" width="700" height="459">
+          <img src="/images/collage1-thumb-preview.webp" alt="Handmade paper collage" width="700" height="459" decoding="async">
           <h2>Collages</h2>
         </div>
       </a>
