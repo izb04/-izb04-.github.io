@@ -232,12 +232,44 @@
       border-radius: 2px;
     }
 
-    /* a document pinned to the board reads better with a paper edge */
-    .item-img-wrap img.paper {
+    .resume-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      aspect-ratio: 324 / 420;
+      padding: 15% 10% 13%;
       background: #fff;
-      padding: 4px;
+      color: #2a2118;
       border-radius: 1px;
       box-shadow: 0 3px 9px rgba(0,0,0,0.35);
+      font-family: 'Times New Roman', serif;
+    }
+
+    .resume-icon-wrap { container-type: inline-size; }
+
+    .resume-icon-title {
+      text-align: center;
+      font-size: clamp(23px, 13cqw, 48px);
+      line-height: 1;
+    }
+
+    .resume-icon-section {
+      display: block;
+      border-bottom: 1px solid #a79b8f;
+      padding-bottom: .25em;
+      font-size: clamp(11px, 6cqw, 20px);
+      font-weight: bold;
+    }
+
+    .resume-icon-section::after {
+      content: '';
+      display: block;
+      width: 82%;
+      height: .55em;
+      margin-top: .4em;
+      background: linear-gradient(#b8aea5, #b8aea5) left top / 100% 1px no-repeat,
+                  linear-gradient(#b8aea5, #b8aea5) left bottom / 70% 1px no-repeat;
     }
 
 
@@ -687,11 +719,16 @@
       </a>
 
       <!-- NAV ITEM 2: PROFESSIONAL EXPERIENCE -->
-      <a class="pinned-item" href="/work/"
+      <a class="pinned-item" href="/work/" aria-label="Professional experience"
          style="--rotate: rotate(-8deg); transform: rotate(-8deg); top: 310px; left: 21%; z-index: 7; width: 174px;">
         <div class="pushpin"></div>
-        <div class="item-img-wrap" style="width:174px; height:226px;">
-          <img src="/images/resume-thumb.png" alt="Resume" class="item-photo paper" style="display:block; width:100%; height:auto;" width="324" height="420">
+        <div class="item-img-wrap resume-icon-wrap" aria-hidden="true">
+          <span class="resume-icon">
+            <strong class="resume-icon-title">Résumé</strong>
+            <span class="resume-icon-section">Education</span>
+            <span class="resume-icon-section">Experience</span>
+            <span class="resume-icon-section">Leadership</span>
+          </span>
         </div>
         <span class="tooltip">professional experience</span>
       </a>
