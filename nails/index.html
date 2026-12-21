@@ -61,23 +61,10 @@
       <a class="photo" href="/images/nails-red.jpg"><img src="/images/nails-red-preview.webp" alt="Red nails with a white patterned accent nail" width="562" height="1000" decoding="async" loading="lazy"></a>
     </div>
   </main>
-  <dialog aria-label="Enlarged nail art photo">
+  <dialog data-gallery aria-label="Enlarged nail art photo">
     <button type="button" aria-label="Close photo">×</button>
     <img alt="">
   </dialog>
-  <script>
-    const viewer = document.querySelector('dialog');
-    const enlarged = viewer.querySelector('img');
-    document.querySelectorAll('.photo').forEach(photo => {
-      photo.addEventListener('click', event => {
-        event.preventDefault();
-        enlarged.src = photo.href;
-        enlarged.alt = photo.querySelector('img').alt;
-        viewer.showModal();
-      });
-    });
-    viewer.querySelector('button').addEventListener('click', () => viewer.close());
-    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
-  </script>
+  <script src="/gallery.js"></script>
 </body>
 </html>
