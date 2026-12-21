@@ -30,21 +30,21 @@
   </script>
 
   <style>
-    /* ---- GLOBAL RESET ---- */
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    /* ---- PAGE ---- */
+
     body {
       min-height: 100vh;
       background: #c9a173;
       font-family: 'Times New Roman', Times, serif;
     }
 
-    /* ---- PASSWORD SCREEN ---- */
+
     #login-screen {
       position: fixed;
       inset: 0;
@@ -109,7 +109,7 @@
       min-height: 18px;
     }
 
-    /* The board opens directly for every visitor. */
+
     #corkboard-wrapper {
       width: 100%;
       display: block;
@@ -117,7 +117,7 @@
       z-index: 1;
     }
 
-    /* ================= CORKBOARD ================= */
+
 
     .corkboard {
       position: relative;
@@ -127,14 +127,14 @@
       margin: 0;
       padding: 60px 40px 80px;
       background-color: #c9a173;
-      /* A seamless version of the original cork texture prevents tile lines. */
+
       background-image: url("/images/cork-board.webp");
       background-repeat: repeat;
       background-size: 640px auto;
       box-shadow: inset 0 2px 8px rgba(0,0,0,0.35);
     }
 
-    /* The approved collage is shown in two cropped windows, preserving its paper edges. */
+
     .board-name {
       position: absolute;
       top: 26px;
@@ -183,7 +183,7 @@
       transform: rotate(3deg);
     }
 
-    /* ---- PINNED ITEMS ---- */
+
     .pinned-item {
       position: absolute;
       display: flex;
@@ -232,7 +232,7 @@
       border-radius: 2px;
     }
 
-    /* a document pinned to the board reads better with a paper edge */
+
     .item-img-wrap img.paper {
       background: #fff;
       padding: 4px;
@@ -241,7 +241,7 @@
     }
 
 
-    /* ---- PUSHPIN ---- */
+
     .pushpin {
       position: absolute;
       top: -14px;
@@ -255,7 +255,7 @@
       z-index: 10;
     }
 
-    /* the needle sinking into the board */
+
     .pushpin::after {
       content: '';
       position: absolute;
@@ -269,7 +269,7 @@
       z-index: -1;
     }
 
-    /* ---- TOOLTIP ---- */
+
     .tooltip {
       position: absolute;
       bottom: -30px;
@@ -292,7 +292,7 @@
       opacity: 1;
     }
 
-    /* ---- TAPE ---- */
+
     .tape {
       position: absolute;
       top: -10px;
@@ -307,7 +307,7 @@
       z-index: 10;
     }
 
-    /* ---- STICKY NOTE ---- */
+
     .sticky {
       position: absolute;
       background: #f9e84a;
@@ -463,7 +463,7 @@
 
     .corkboard { min-height: max(100vh, 800px); }
 
-    /* Keep the hand-pinned scatter at every screen width. */
+
     @media (max-width: 1150px) {
       .corkboard {
         min-height: max(100vh, 780px);
@@ -558,7 +558,7 @@
       .publications-pin { top: 1460px; left: 12%; right: auto; }
     }
 
-    /* Larger pieces follow the proportions of the full corkboard reference. */
+
     @media (min-width: 1151px) {
       .corkboard { min-height: max(100vh, 66vw); }
       .board-name { top: 24px; left: 3%; transform: scale(1.5); }
@@ -656,7 +656,7 @@
     </div>
   </div>
 
-  <!-- CORKBOARD CONTENT -->
+  
   <div id="corkboard-wrapper">
     <div class="corkboard">
 
@@ -672,11 +672,11 @@
         <p><strong id="graduation-days">…</strong><span id="graduation-label">days</span></p>
       </aside>
 
-      <!-- Positions are deliberately uneven: no two items share a top edge and
-           every rotation differs, so the board reads as pinned by hand rather
-           than laid out on a grid. -->
+      
 
-      <!-- NAV ITEM 1: ART -->
+
+
+      
       <a class="pinned-item" href="/art/"
          style="--rotate: rotate(11deg); transform: rotate(11deg); top: 115px; left: 72%; z-index: 6; width: 174px;">
         <div class="pushpin"></div>
@@ -686,7 +686,7 @@
         <span class="tooltip">creative portfolio</span>
       </a>
 
-      <!-- NAV ITEM 2: PROFESSIONAL EXPERIENCE -->
+      
       <a class="pinned-item" href="/work/"
          style="--rotate: rotate(-8deg); transform: rotate(-8deg); top: 310px; left: 21%; z-index: 7; width: 174px;">
         <div class="pushpin"></div>
@@ -696,7 +696,7 @@
         <span class="tooltip">professional experience</span>
       </a>
 
-      <!-- NAV ITEM 3: FOOD DIARY -->
+      
       <a class="pinned-item" href="/food/"
          style="--rotate: rotate(-4deg); transform: rotate(-4deg); top: 405px; left: 56%; z-index: 6; width: 174px;">
         <div class="pushpin"></div>
@@ -730,8 +730,8 @@
         </span>
       </a>
 
-    </div><!-- /.corkboard -->
-  </div><!-- /#corkboard-wrapper -->
+    </div>
+  </div>
 
   <dialog id="note-dialog" aria-labelledby="note-dialog-title">
     <form id="note-form" method="dialog">
@@ -771,7 +771,7 @@
     setInterval(updateGraduationCountdown, 60000);
     document.addEventListener('visibilitychange', updateGraduationCountdown);
 
-    // change this to whatever password you want
+
     const CORRECT_PASSWORD = "letmein";
 
     const board = document.querySelector('.corkboard');
@@ -828,7 +828,7 @@
       try {
         localStorage.setItem(noteStorageKey, JSON.stringify(existingNotes));
       } catch {
-        // Existing notes remain usable for this visit if storage is unavailable.
+
       }
     }
     existingNotes.forEach(addNote);
@@ -850,7 +850,7 @@
       try {
         localStorage.setItem(noteStorageKey, JSON.stringify(notes));
       } catch {
-        // The note still appears for this visit if storage is unavailable.
+
       }
       addNote(note);
     });
@@ -871,7 +871,7 @@
       try {
         localStorage.setItem(noteStorageKey, JSON.stringify(remainingNotes));
       } catch {
-        // The note is still removed for this visit if storage is unavailable.
+
       }
       document.querySelector(`[data-note-id="${pendingDeleteNoteId}"]`)?.remove();
       document.getElementById('delete-note-dialog').close();

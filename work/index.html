@@ -48,7 +48,7 @@
       line-height: 1.45;
     }
 
-    /* ---- the sheet of paper pinned to the board ---- */
+
     .sheet {
       position: relative;
       max-width: 900px;
@@ -84,7 +84,7 @@
     .back-wrap { max-width: 900px; margin: 0 auto; }
     .back-link:hover { text-decoration: underline; }
 
-    /* ---- header ---- */
+
     .name {
       font-size: 38px;
       text-align: center;
@@ -101,7 +101,7 @@
     .contact a { color: var(--accent); text-decoration: none; }
     .contact a:hover { text-decoration: underline; }
 
-    /* ---- section headings ---- */
+
     h2 {
       font-size: 15px;
       letter-spacing: 0.14em;
@@ -111,7 +111,7 @@
       border-bottom: 2px solid var(--ink);
     }
 
-    /* ---- education ---- */
+
     .edu { margin-top: 12px; }
 
     .edu-row {
@@ -124,7 +124,7 @@
     .edu-row strong { font-size: 17px; }
     .edu-sub { color: var(--muted); }
 
-    /* ---- toolbar ---- */
+
     .toolbar {
       display: flex;
       justify-content: flex-end;
@@ -144,11 +144,11 @@
 
     .toggle-all:hover { background: #f7e9ef; }
 
-    /* ---- role cards ---- */
+
     .role { border-bottom: 1px solid var(--rule); }
     .role:last-child { border-bottom: none; }
 
-    /* the header is a real button so keyboard + screen readers work */
+
     .role-head {
       width: 100%;
       display: flex;
@@ -193,7 +193,7 @@
     .role-title { font-style: italic; }
     .role-where, .role-when { color: var(--muted); font-size: 15px; white-space: nowrap; }
 
-    /* one-line gist stays visible when collapsed, so nothing essential hides */
+
     .role-gist {
       color: var(--muted);
       font-size: 15px;
@@ -235,7 +235,7 @@
       margin: 0 5px 5px 0;
     }
 
-    /* ---- artifact gallery (evidence of the work, not selfies) ---- */
+
     .gallery {
       display: flex;
       flex-wrap: wrap;
@@ -259,7 +259,7 @@
       padding: 6px 2px 8px;
     }
 
-    /* ---- award callout ---- */
+
     .award {
       margin-top: 16px;
       background: #fbf4f7;
@@ -293,7 +293,7 @@
       line-height: 1.5;
     }
 
-    /* ---- narrow screens ---- */
+
     @media (max-width: 700px) {
       body { padding: 18px 12px 40px; }
       .sheet { padding: 40px 22px 42px; }
@@ -304,7 +304,7 @@
       .gallery figure { width: 100%; }
     }
 
-    /* ---- printing: no interaction, so everything must be open ---- */
+
     @media print {
       body { background: none; padding: 0; }
       .sheet { box-shadow: none; max-width: none; padding: 0; }
@@ -377,7 +377,7 @@
       <button type="button" class="toggle-all" id="toggle-all">Expand all</button>
     </div>
 
-    <!-- EY, most recent. Bullets pending Isobel's input; nothing invented here. -->
+    
     <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
@@ -693,8 +693,8 @@
       });
     });
 
-    // The most recent role lands open, so the newest work is visible immediately.
-    // Coursework remains collapsed until selected.
+
+
     const firstProfessionalRole = document.querySelector('.toolbar + .role');
     if (firstProfessionalRole) setOpen(firstProfessionalRole, true);
 
@@ -709,7 +709,7 @@
       syncToggleLabel();
     });
 
-    // printing has no interaction, so make sure nothing is hidden on the page
+
     window.addEventListener('beforeprint', () => roles.forEach(r => setOpen(r, true)));
   </script>
 
