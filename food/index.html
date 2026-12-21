@@ -30,6 +30,9 @@
     :root {
       --ink: #2a2118;
       --muted: #6f6252;
+      --rule: #d8cbb8;
+      --paper: #fffdf7;
+      --accent: #a15f78;
     }
 
     body {
@@ -64,6 +67,7 @@
       text-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
 
+
     .pieces {
       display: flex;
       flex-wrap: wrap;
@@ -86,6 +90,7 @@
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
+
     .piece.has-photo { cursor: pointer; }
 
     .piece.has-photo:hover,
@@ -94,6 +99,7 @@
       box-shadow: 0 16px 34px rgba(0,0,0,0.48);
       outline: none;
     }
+
 
     .piece::before {
       content: '';
@@ -116,6 +122,25 @@
       object-fit: cover;
     }
 
+
+    .photo-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 230px;
+      background: #f6f1e8;
+      border: 2px dashed var(--rule);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .photo-slot .slot-icon {
+      font-size: 30px;
+      opacity: 0.55;
+    }
+
     figcaption { padding: 11px 8px 14px; }
 
     .dish { font-size: 17px; }
@@ -128,6 +153,15 @@
     }
 
     .meta .sep { margin: 0 6px; opacity: 0.6; }
+
+    .note {
+      display: block;
+      margin-top: 5px;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
 
     #lightbox {
       position: fixed;
@@ -295,6 +329,7 @@
       lbImg.removeAttribute('src');
       if (lastFocused) lastFocused.focus();
     }
+
 
     document.querySelectorAll('.piece.has-photo').forEach(piece => {
       piece.addEventListener('click', () => openLightbox(piece));

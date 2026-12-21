@@ -31,6 +31,7 @@
       --ink: #2a2118;
       --muted: #6f6252;
       --rule: #d8cbb8;
+      --frame: #5c3a1e;
       --paper: #fffdf7;
       --accent: #103880;
     }
@@ -46,6 +47,7 @@
       padding: 32px 20px 64px;
       line-height: 1.45;
     }
+
 
     .sheet {
       position: relative;
@@ -82,6 +84,7 @@
     .back-wrap { max-width: 900px; margin: 0 auto; }
     .back-link:hover { text-decoration: underline; }
 
+
     .name {
       font-size: 38px;
       text-align: center;
@@ -98,6 +101,7 @@
     .contact a { color: var(--accent); text-decoration: none; }
     .contact a:hover { text-decoration: underline; }
 
+
     h2 {
       font-size: 15px;
       letter-spacing: 0.14em;
@@ -106,6 +110,7 @@
       padding-bottom: 5px;
       border-bottom: 2px solid var(--ink);
     }
+
 
     .edu { margin-top: 12px; }
 
@@ -118,6 +123,7 @@
 
     .edu-row strong { font-size: 17px; }
     .edu-sub { color: var(--muted); }
+
 
     .toolbar {
       display: flex;
@@ -138,8 +144,10 @@
 
     .toggle-all:hover { background: #f7e9ef; }
 
+
     .role { border-bottom: 1px solid var(--rule); }
     .role:last-child { border-bottom: none; }
+
 
     .role-head {
       width: 100%;
@@ -170,7 +178,7 @@
       transition: transform 0.18s ease;
     }
 
-    .role[data-open="true"] .chev { transform: rotate(90deg); }
+    .role[open-state="true"] .chev { transform: rotate(90deg); }
 
     .role-meta { flex: 1; min-width: 0; }
 
@@ -185,6 +193,7 @@
     .role-title { font-style: italic; }
     .role-where, .role-when { color: var(--muted); font-size: 15px; white-space: nowrap; }
 
+
     .role-gist {
       color: var(--muted);
       font-size: 15px;
@@ -196,7 +205,7 @@
       padding: 0 4px 18px 27px;
     }
 
-    .role[data-open="true"] .role-body { display: block; }
+    .role[open-state="true"] .role-body { display: block; }
 
     .role-body ul { list-style: none; }
 
@@ -225,6 +234,31 @@
       padding: 2px 10px;
       margin: 0 5px 5px 0;
     }
+
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .gallery figure {
+      width: 170px;
+      background: #fff;
+      padding: 7px 7px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+    }
+
+    .gallery img { display: block; width: 100%; height: auto; }
+
+    .gallery figcaption {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      padding: 6px 2px 8px;
+    }
+
 
     .award {
       margin-top: 16px;
@@ -259,6 +293,7 @@
       line-height: 1.5;
     }
 
+
     @media (max-width: 700px) {
       body { padding: 18px 12px 40px; }
       .sheet { padding: 40px 22px 42px; }
@@ -266,14 +301,16 @@
       .contact { font-size: 14px; }
       .role-when, .role-where { white-space: normal; }
       .role-body { padding-left: 12px; }
+      .gallery figure { width: 100%; }
     }
+
 
     @media print {
       body { background: none; padding: 0; }
       .sheet { box-shadow: none; max-width: none; padding: 0; }
       .sheet::before, .back-wrap, .toolbar { display: none; }
       .role-body { display: block !important; }
-      .chev { display: none; }
+      .chev, .gallery { display: none; }
       .role { border-bottom: none; }
       .role-head { padding: 8px 0 2px; }
     }
@@ -312,7 +349,7 @@
         <span>Generative AI in Business Certificate</span>
         <span>Expected Graduation: Spring 2027</span>
       </div>
-      <article class="role" data-open="false">
+      <article class="role" open-state="false">
         <button type="button" class="role-head">
           <span class="chev" aria-hidden="true">▶</span>
           <span class="role-meta">
@@ -340,7 +377,8 @@
       <button type="button" class="toggle-all" id="toggle-all">Expand all</button>
     </div>
 
-    <article class="role" data-open="false">
+    
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -382,7 +420,7 @@
       </div>
     </article>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -412,7 +450,7 @@
       </div>
     </article>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -442,7 +480,7 @@
       </div>
     </article>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -472,7 +510,7 @@
       </div>
     </article>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -504,7 +542,7 @@
 
     <h2>Campus Involvement</h2>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -528,7 +566,7 @@
       </div>
     </article>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -552,7 +590,7 @@
       </div>
     </article>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -576,7 +614,7 @@
       </div>
     </article>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -605,7 +643,7 @@
       </div>
     </article>
 
-    <article class="role" data-open="false">
+    <article class="role" open-state="false">
       <button type="button" class="role-head">
         <span class="chev" aria-hidden="true">▶</span>
         <span class="role-meta">
@@ -636,39 +674,43 @@
     const toggleAllBtn = document.getElementById('toggle-all');
 
     function setOpen(role, open) {
-      role.setAttribute('data-open', String(open));
+      role.setAttribute('open-state', String(open));
       role.querySelector('.role-head').setAttribute('aria-expanded', String(open));
     }
 
-    roles.forEach((role, index) => {
+    roles.forEach(role => {
       const head = role.querySelector('.role-head');
       const body = role.querySelector('.role-body');
-      const id = 'role-body-' + (index + 1);
+      const id = 'body-' + Math.random().toString(36).slice(2, 9);
 
       body.id = id;
       head.setAttribute('aria-controls', id);
       setOpen(role, false);
 
       head.addEventListener('click', () => {
-        setOpen(role, role.getAttribute('data-open') !== 'true');
+        setOpen(role, role.getAttribute('open-state') !== 'true');
         syncToggleLabel();
       });
     });
+
+
 
     const firstProfessionalRole = document.querySelector('.toolbar + .role');
     if (firstProfessionalRole) setOpen(firstProfessionalRole, true);
 
     function syncToggleLabel() {
-      const allOpen = roles.every(r => r.getAttribute('data-open') === 'true');
+      const allOpen = roles.every(r => r.getAttribute('open-state') === 'true');
       toggleAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
     }
 
     toggleAllBtn.addEventListener('click', () => {
-      const open = !roles.every(r => r.getAttribute('data-open') === 'true');
+      const open = !roles.every(r => r.getAttribute('open-state') === 'true');
       roles.forEach(r => setOpen(r, open));
       syncToggleLabel();
     });
 
+
+    window.addEventListener('beforeprint', () => roles.forEach(r => setOpen(r, true)));
   </script>
 
 </body>

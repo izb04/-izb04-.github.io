@@ -30,17 +30,85 @@
   </script>
 
   <style>
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+
     body {
       min-height: 100vh;
       background: #c9a173;
       font-family: 'Times New Roman', Times, serif;
     }
+
+
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    #login-box {
+      background: #fdf0c8;
+      border-radius: 8px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      text-align: center;
+      border: 2px solid #5c3a1e;
+      max-width: 320px;
+      width: 90%;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    #login-box h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #3a2210;
+    }
+
+    #login-box p {
+      font-size: 14px;
+      margin-bottom: 14px;
+      color: #5a3a20;
+    }
+
+    #login-box input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 15px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      border: 1px solid #b2966b;
+    }
+
+    #login-box button {
+      padding: 8px 16px;
+      font-size: 15px;
+      border-radius: 4px;
+      border: none;
+      background: #5c3a1e;
+      color: #fdf0c8;
+      cursor: pointer;
+    }
+
+    #login-box button:hover {
+      background: #7a4b27;
+    }
+
+    #login-error {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #b00020;
+      min-height: 18px;
+    }
+
 
     #corkboard-wrapper {
       width: 100%;
@@ -49,11 +117,13 @@
       z-index: 1;
     }
 
+
+
     .corkboard {
       position: relative;
       width: 100%;
       max-width: none;
-      min-height: max(100vh, 800px);
+      min-height: 100vh;
       margin: 0;
       padding: 60px 40px 80px;
       background-color: #c9a173;
@@ -63,6 +133,7 @@
       background-size: 640px auto;
       box-shadow: inset 0 2px 8px rgba(0,0,0,0.35);
     }
+
 
     .board-name {
       position: absolute;
@@ -112,6 +183,7 @@
       transform: rotate(3deg);
     }
 
+
     .pinned-item {
       position: absolute;
       display: flex;
@@ -128,8 +200,8 @@
 
     a.pinned-item:hover {
       filter: brightness(1.08) drop-shadow(0 6px 18px rgba(0,0,0,0.45));
-      transform: var(--rotate) scale(1.04) translateY(-4px);
-      z-index: 100;
+      transform: var(--rotate) scale(1.04) translateY(-4px) !important;
+      z-index: 100 !important;
     }
 
     a.pinned-item .item-img-wrap::after {
@@ -160,12 +232,15 @@
       border-radius: 2px;
     }
 
+
     .item-img-wrap img.paper {
       background: #fff;
       padding: 4px;
       border-radius: 1px;
       box-shadow: 0 3px 9px rgba(0,0,0,0.35);
     }
+
+
 
     .pushpin {
       position: absolute;
@@ -180,6 +255,7 @@
       z-index: 10;
     }
 
+
     .pushpin::after {
       content: '';
       position: absolute;
@@ -192,6 +268,7 @@
       border-radius: 0 0 2px 2px;
       z-index: -1;
     }
+
 
     .tooltip {
       position: absolute;
@@ -215,6 +292,7 @@
       opacity: 1;
     }
 
+
     .tape {
       position: absolute;
       top: -10px;
@@ -228,6 +306,7 @@
       backdrop-filter: blur(1px);
       z-index: 10;
     }
+
 
     .sticky {
       position: absolute;
@@ -253,6 +332,118 @@
 
     .graduation-note h2 { font-size: 19px; font-weight: normal; }
     .graduation-note strong { display: block; font-size: 42px; line-height: 1.15; margin-top: 10px; }
+    .graduation-note time { display: block; margin-top: 12px; font-size: 14px; }
+
+    @media (max-width: 1150px) {
+      .graduation-note { top: 350px; left: auto; right: 9%; }
+    }
+
+    @media (max-width: 650px) {
+      .corkboard:has(.graduation-note) { min-height: max(100vh, 1200px); }
+      .graduation-note { top: 940px; left: 12%; right: auto; }
+    }
+
+    .visitor-sticky {
+      width: 170px;
+      min-height: 110px;
+      box-sizing: border-box;
+      background: var(--sticky-color, #f9e84a);
+      cursor: default;
+      overflow-wrap: anywhere;
+    }
+
+    .delete-note {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(82, 50, 20, 0.78);
+      color: #fff;
+      cursor: pointer;
+      font: bold 17px/20px Arial, sans-serif;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .visitor-sticky:hover .delete-note,
+    .delete-note:focus-visible {
+      opacity: 1;
+    }
+
+    .visitor-sticky::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at 35% 35%, #ff6b6b, #c0392b);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+    }
+
+    #note-dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      border: 0;
+      border-radius: 4px;
+      padding: 0;
+      background: #f9e84a;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    #note-dialog::backdrop {
+      background: rgba(0,0,0,0.35);
+    }
+
+    #note-form,
+    #delete-note-form {
+      width: min(320px, calc(100vw - 48px));
+      padding: 22px;
+    }
+
+    #note-form label,
+    #note-form textarea,
+    #delete-note-form label,
+    #delete-note-form input {
+      display: block;
+      width: 100%;
+    }
+
+    #note-form textarea {
+      box-sizing: border-box;
+      min-height: 100px;
+      margin-top: 8px;
+      padding: 8px;
+      resize: vertical;
+      font: inherit;
+    }
+
+    #delete-note-form input {
+      box-sizing: border-box;
+      margin-top: 8px;
+      padding: 8px;
+      font: inherit;
+    }
+
+    #delete-note-error {
+      min-height: 18px;
+      margin-top: 8px;
+      color: #8b0000;
+    }
+
+    .note-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
 
     .portfolio-pin {
       top: 580px;
@@ -268,6 +459,58 @@
     .portfolio-pin > .pushpin {
       top: 20%;
       left: 27%;
+    }
+
+    .corkboard { min-height: max(100vh, 800px); }
+
+
+    @media (max-width: 1150px) {
+      .corkboard {
+        min-height: max(100vh, 780px);
+      }
+      .corkboard > a[href="/art/"] {
+        top: 150px !important;
+        left: auto !important;
+        right: 8%;
+      }
+      .corkboard > a[href="/work/"] {
+        top: 380px !important;
+        left: 14% !important;
+      }
+      .corkboard > a[href="/food/"] {
+        top: 540px !important;
+        left: auto !important;
+        right: 19%;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .corkboard:has(.portfolio-pin) { min-height: max(100vh, 1450px); }
+      .portfolio-pin { top: 1220px; left: auto; right: 12%; }
+      .corkboard {
+        min-height: max(100vh, 930px);
+      }
+      .corkboard > a[href="/art/"] {
+        top: 280px !important;
+        right: 10%;
+      }
+      .corkboard > a[href="/work/"] {
+        top: 495px !important;
+        left: 9% !important;
+      }
+      .corkboard > a[href="/food/"] {
+        top: 760px !important;
+        right: 14%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .board-name {
+        left: 14px;
+        transform: scale(1.03);
+        transform-origin: top left;
+      }
+
     }
 
     .publications-pin {
@@ -306,95 +549,102 @@
       background: #fffdf0;
     }
     .publications-pin:focus-visible { outline: 2px dashed #3a2210; outline-offset: 6px; }
+    @media (min-width: 651px) and (max-width: 1150px) {
+      .corkboard { min-height: max(100vh, 1000px); }
+      .publications-pin { top: 800px; right: 12%; }
+    }
+    @media (max-width: 650px) {
+      .corkboard:has(.publications-pin) { min-height: max(100vh, 1680px); }
+      .publications-pin { top: 1460px; left: 12%; right: auto; }
+    }
+
+
+    @media (min-width: 1151px) {
+      .corkboard { min-height: max(100vh, 66vw); }
+      .board-name { top: 24px; left: 3%; transform: scale(1.5); }
+      .graduation-note {
+        top: 5vw; left: 42%; width: 22vw;
+        padding: 2.2vw 1vw;
+      }
+      .graduation-note h2 { font-size: 1.9vw; }
+      .graduation-note strong { font-size: 5.5vw; }
+      #graduation-label { font-size: 2vw; }
+      .corkboard > a[href="/art/"] {
+        top: 4vw !important; left: 71% !important; width: 22vw !important;
+      }
+      .corkboard > a[href="/work/"] {
+        top: max(29vw, 440px) !important; left: 8% !important; width: 22vw !important;
+      }
+      .corkboard > a[href="/food/"] {
+        top: 29vw !important; left: 47% !important; width: 21vw !important;
+      }
+      .portfolio-pin { top: 45vw; left: 37%; width: 17.5vw; }
+      .publications-pin { top: 42vw; right: 5%; width: 18.5vw; padding: 1.85vw 1.1vw 1.4vw; }
+      .publications-pin .publication-title { font-size: 2.2vw; }
+      .publication-columns { height: 5.5vw; }
+      .pushpin { width: 26px; height: 26px; }
+    }
+    @media (min-width: 1400px) {
+      .board-name { transform: scale(1.8); }
+      .corkboard > a[href="/work/"] { top: max(29vw, 500px) !important; }
+    }
+    @media (min-width: 1650px) {
+      .board-name { transform: scale(2); }
+      .corkboard > a[href="/work/"] { top: max(29vw, 550px) !important; }
+    }
+    .corkboard > a[href="/art/"] .item-img-wrap,
+    .corkboard > a[href="/work/"] .item-img-wrap {
+      width: 100% !important;
+      height: auto !important;
+    }
+    @media (max-width: 1150px) {
+      .corkboard > a[href="/art/"],
+      .corkboard > a[href="/work/"],
+      .corkboard > a[href="/food/"] { width: 202px !important; }
+      .portfolio-pin { width: 230px; }
+      .publications-pin { width: 202px; }
+    }
+    @media (max-width: 650px) {
+      .corkboard > a[href="/work/"] { top: 650px !important; }
+      .corkboard > a[href="/food/"] { top: 1010px !important; }
+      .graduation-note { top: 1260px; }
+      .portfolio-pin { top: 1510px; }
+      .publications-pin { top: 1790px; }
+      .corkboard:has(.publications-pin) { min-height: max(100vh, 2020px); }
+    }
+
     .about-pin {
       top: 350px; left: calc(3% + 480px); width: 9vw;
       --rotate: rotate(-5deg);
       transform: var(--rotate);
     }
     .about-pin:focus-visible { outline: 2px dashed #3a2210; outline-offset: 6px; }
-
-    .art-pin,
-    .work-pin,
-    .food-pin {
-      width: 174px;
-      transform: var(--rotate);
-    }
-
-    .art-pin {
-      --rotate: rotate(11deg);
-      top: 115px;
-      left: 72%;
-      z-index: 6;
-    }
-
-    .work-pin {
-      --rotate: rotate(-8deg);
-      top: 310px;
-      left: 21%;
-      z-index: 7;
-    }
-
-    .food-pin {
-      --rotate: rotate(-4deg);
-      top: 405px;
-      left: 56%;
-      z-index: 6;
-    }
-
-    .art-pin .item-img-wrap,
-    .work-pin .item-img-wrap { width: 100%; }
-
-    @media (max-width: 1150px) {
-      .corkboard { min-height: max(100vh, 1200px); }
-      .art-pin { top: 150px; left: auto; right: 8%; width: 202px; }
-      .work-pin { top: 380px; left: 14%; width: 202px; }
-      .food-pin { top: 540px; left: auto; right: 19%; width: 202px; }
-      .graduation-note { top: 350px; left: auto; right: 9%; }
-      .portfolio-pin { width: 230px; }
-      .publications-pin { top: 800px; right: 12%; width: 202px; }
-      .about-pin { top: 315px; left: 43%; width: 110px; }
-    }
-
-    @media (max-width: 650px) {
-      .corkboard { min-height: max(100vh, 2540px); }
-      .art-pin { top: 710px; right: 10%; }
-      .work-pin { top: 1060px; left: 9%; }
-      .food-pin { top: 1420px; right: 14%; }
-      .graduation-note { top: 1660px; left: 12%; right: auto; }
-      .portfolio-pin { top: 1910px; left: auto; right: 12%; }
-      .publications-pin { top: 2200px; left: 12%; right: auto; }
-      .about-pin { top: 310px; left: auto; right: 8%; width: 100px; }
-    }
-
-    @media (max-width: 420px) {
-      .board-name { left: 14px; transform: scale(1.03); }
-    }
-
     @media (min-width: 1151px) {
       .corkboard { min-height: max(100vh, 58vw); }
-      .board-name { top: 24px; left: 3%; transform: scale(1.5); }
-      .graduation-note { top: 5vw; left: 42%; width: 22vw; padding: 2.2vw 1vw; }
-      .graduation-note h2 { font-size: 1.9vw; }
-      .graduation-note strong { font-size: 5.5vw; }
-      #graduation-label { font-size: 2vw; }
-      .art-pin { top: 4vw; left: 71%; right: auto; width: 22vw; }
-      .work-pin { top: 29vw; left: 8%; width: 18vw; }
-      .food-pin { top: 27vw; left: 49%; right: auto; width: 18vw; }
-      .portfolio-pin { top: 42vw; left: 53%; width: 11.5vw; }
-      .publications-pin { top: 39vw; right: 5%; width: 18.5vw; padding: 1.85vw 1.1vw 1.4vw; }
-      .publications-pin .publication-title { font-size: 2.2vw; }
-      .publication-columns { height: 5.5vw; }
-      .pushpin { width: 26px; height: 26px; }
+      .corkboard > a[href="/work/"] { top: 29vw !important; width: 18vw !important; }
+      .corkboard > a[href="/food/"] { left: 49% !important; top: 27vw !important; width: 18vw !important; }
+      .portfolio-pin { left: 53%; top: 42vw; width: 11.5vw; }
+      .publications-pin { top: 39vw; }
     }
-
     @media (min-width: 1400px) {
-      .board-name { transform: scale(1.8); }
       .about-pin { top: 415px; left: calc(3% + 575px); }
     }
-
     @media (min-width: 1650px) {
-      .board-name { transform: scale(2); }
       .about-pin { top: 460px; left: calc(3% + 640px); }
+    }
+    @media (min-width: 651px) and (max-width: 1150px) {
+      .about-pin { top: 315px; left: 43%; width: 110px; }
+      .corkboard { min-height: max(100vh, 1200px); }
+    }
+    @media (max-width: 650px) {
+      .about-pin { top: 310px; left: auto; right: 8%; width: 100px; }
+      .corkboard > a[href="/art/"] { top: 710px !important; }
+      .corkboard > a[href="/work/"] { top: 1060px !important; }
+      .corkboard > a[href="/food/"] { top: 1420px !important; }
+      .graduation-note { top: 1660px; }
+      .portfolio-pin { top: 1910px; }
+      .publications-pin { top: 2200px; }
+      .corkboard:has(.about-pin) { min-height: max(100vh, 2540px); }
     }
   </style>
   <link rel="stylesheet" href="/photo-strip.css">
@@ -406,6 +656,7 @@
     </div>
   </div>
 
+  
   <div id="corkboard-wrapper">
     <div class="corkboard">
 
@@ -421,23 +672,33 @@
         <p><strong id="graduation-days">…</strong><span id="graduation-label">days</span></p>
       </aside>
 
-      <a class="pinned-item art-pin" href="/art/">
+      
+
+
+
+      
+      <a class="pinned-item" href="/art/"
+         style="--rotate: rotate(11deg); transform: rotate(11deg); top: 115px; left: 72%; z-index: 6; width: 174px;">
         <div class="pushpin"></div>
-        <div class="item-img-wrap">
+        <div class="item-img-wrap" style="width:174px;">
           <img src="/images/board-good-reminder.webp" fetchpriority="high" alt="Good Reminder paper collage" class="item-photo" style="display:block; max-width:100%; height:auto; border-radius:3px;" width="1372" height="1800">
         </div>
         <span class="tooltip">creative portfolio</span>
       </a>
 
-      <a class="pinned-item work-pin" href="/work/">
+      
+      <a class="pinned-item" href="/work/"
+         style="--rotate: rotate(-8deg); transform: rotate(-8deg); top: 310px; left: 21%; z-index: 7; width: 174px;">
         <div class="pushpin"></div>
-        <div class="item-img-wrap">
+        <div class="item-img-wrap" style="width:174px; height:226px;">
           <img src="/images/resume-board.webp" alt="Isobel Bartels’s résumé" class="item-photo paper" style="display:block; width:100%; height:auto;" width="960" height="1243">
         </div>
         <span class="tooltip">professional experience</span>
       </a>
 
-      <a class="pinned-item food-pin" href="/food/">
+      
+      <a class="pinned-item" href="/food/"
+         style="--rotate: rotate(-4deg); transform: rotate(-4deg); top: 405px; left: 56%; z-index: 6; width: 174px;">
         <div class="pushpin"></div>
         <div class="item-img-wrap">
           <img src="/images/board-food-bowl.webp" alt="Curry bowl with a gold spoon" class="item-photo" style="display:block; max-width:100%; height:auto; border-radius:3px;" width="900" height="700">
@@ -472,6 +733,29 @@
     </div>
   </div>
 
+  <dialog id="note-dialog" aria-labelledby="note-dialog-title">
+    <form id="note-form" method="dialog">
+      <label id="note-dialog-title" for="note-text">Leave me a note</label>
+      <textarea id="note-text" maxlength="280" required placeholder="Write your post-it note..."></textarea>
+      <div class="note-actions">
+        <button type="button" id="cancel-note">Cancel</button>
+        <button type="submit">Pin note</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-note-dialog" aria-labelledby="delete-note-dialog-title">
+    <form id="delete-note-form" method="dialog">
+      <label id="delete-note-dialog-title" for="delete-note-password">Enter the password to delete this note</label>
+      <input id="delete-note-password" type="password" required autocomplete="current-password">
+      <div id="delete-note-error" role="alert"></div>
+      <div class="note-actions">
+        <button type="button" id="cancel-delete-note">Cancel</button>
+        <button type="submit">Delete note</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     function updateGraduationCountdown() {
       const now = new Date();
@@ -487,6 +771,111 @@
     setInterval(updateGraduationCountdown, 60000);
     document.addEventListener('visibilitychange', updateGraduationCountdown);
 
+
+    const CORRECT_PASSWORD = "letmein";
+
+    const board = document.querySelector('.corkboard');
+    const noteDialog = document.getElementById('note-dialog');
+    const noteForm = document.getElementById('note-form');
+    const noteText = document.getElementById('note-text');
+    const noteStorageKey = 'corkboard-visitor-notes';
+    const stickyColors = ['#b2a5ee', '#664fc9', '#eba2dd', '#db4d4f', '#d1d490', '#a3d6f0'];
+    let pendingNotePosition;
+    let pendingDeleteNoteId;
+
+    function addNote(note) {
+      const sticky = document.createElement('div');
+      sticky.className = 'sticky visitor-sticky';
+      sticky.dataset.noteId = note.id;
+      sticky.textContent = note.text;
+      sticky.style.setProperty('--sticky-color', note.color);
+      sticky.style.left = `${note.left}%`;
+      sticky.style.top = `${note.top}%`;
+      sticky.style.transform = `rotate(${note.rotation}deg)`;
+      sticky.style.zIndex = 20;
+      const deleteButton = document.createElement('button');
+      deleteButton.className = 'delete-note';
+      deleteButton.type = 'button';
+      deleteButton.setAttribute('aria-label', 'Delete this note');
+      deleteButton.textContent = '×';
+      deleteButton.addEventListener('click', (event) => {
+        event.stopPropagation();
+        pendingDeleteNoteId = note.id;
+        document.getElementById('delete-note-password').value = '';
+        document.getElementById('delete-note-error').textContent = '';
+        document.getElementById('delete-note-dialog').showModal();
+        document.getElementById('delete-note-password').focus();
+      });
+      sticky.appendChild(deleteButton);
+      board.appendChild(sticky);
+    }
+
+    function savedNotes() {
+      try {
+        return JSON.parse(localStorage.getItem(noteStorageKey)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    const storedNotes = savedNotes();
+    const existingNotes = storedNotes.map((note, index) => ({
+      ...note,
+      id: note.id || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      color: note.color || stickyColors[index % stickyColors.length]
+    }));
+    if (existingNotes.some((note, index) => note.id !== storedNotes[index].id || note.color !== storedNotes[index].color)) {
+      try {
+        localStorage.setItem(noteStorageKey, JSON.stringify(existingNotes));
+      } catch {
+
+      }
+    }
+    existingNotes.forEach(addNote);
+
+    document.getElementById('cancel-note').addEventListener('click', () => noteDialog.close());
+
+    noteForm.addEventListener('submit', () => {
+      const text = noteText.value.trim();
+      if (!text || !pendingNotePosition) return;
+      const note = {
+        id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        text,
+        ...pendingNotePosition,
+        color: stickyColors[savedNotes().length % stickyColors.length],
+        rotation: Math.round((Math.random() * 10 - 5) * 10) / 10
+      };
+      const notes = savedNotes();
+      notes.push(note);
+      try {
+        localStorage.setItem(noteStorageKey, JSON.stringify(notes));
+      } catch {
+
+      }
+      addNote(note);
+    });
+
+    document.getElementById('cancel-delete-note').addEventListener('click', () => {
+      document.getElementById('delete-note-dialog').close();
+    });
+
+    document.getElementById('delete-note-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const password = document.getElementById('delete-note-password').value;
+      const error = document.getElementById('delete-note-error');
+      if (password !== CORRECT_PASSWORD) {
+        error.textContent = 'Wrong password.';
+        return;
+      }
+      const remainingNotes = savedNotes().filter((note) => note.id !== pendingDeleteNoteId);
+      try {
+        localStorage.setItem(noteStorageKey, JSON.stringify(remainingNotes));
+      } catch {
+
+      }
+      document.querySelector(`[data-note-id="${pendingDeleteNoteId}"]`)?.remove();
+      document.getElementById('delete-note-dialog').close();
+    });
   </script>
 
 </body>
